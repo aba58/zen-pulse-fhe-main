@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(chmod:*)",
+      "Bash(npm install:*)",
+      "Bash(npx hardhat compile:*)",
+      "Bash(HARDHAT_TSCONFIG=tsconfig.hardhat.json npx hardhat compile:*)",
+      "Bash(npx ts-node:*)",
+      "Bash(npx hardhat:*)",
+      "Bash(if grep -q \"PRIVATE_KEY=.\\+\" .env)",
+      "Bash(then echo \"✓ PRIVATE_KEY found in .env\")",
+      "Bash(else echo \"✗ PRIVATE_KEY not set in .env\")",
+      "Bash(fi)",
+      "Bash(npm run dev:*)",
+      "Bash(cat:*)",
+      "Bash(curl:*)",
+      "Bash(node:*)",
+      "Bash(find:*)",
+      "Bash(rm:*)",
+      "Bash(vercel login:*)",
+      "Bash(export VERCEL_TOKEN=vW5OSe73glM6JlpXWRvmMeDZ)",
+      "Bash(vercel:*)",
+      "Bash(git init:*)",
+      "Bash(git config:*)",
+      "Bash(git branch:*)",
+      "Bash(git add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

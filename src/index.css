@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+
+    --card: 240 10% 7%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 10% 7%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 263 70% 50%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 263 70% 65%;
+
+    --secondary: 240 11% 15%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 10% 12%;
+    --muted-foreground: 240 5% 64.9%;
+
+    --accent: 192 91% 48%;
+    --accent-foreground: 0 0% 100%;
+    --accent-glow: 192 91% 63%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 98%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 98%;
+
+    --border: 240 10% 18%;
+    --input: 240 10% 18%;
+    --ring: 263 70% 50%;
+
+    --radius: 0.75rem;
+
+    /* ZenPulse Custom Tokens */
+    --gradient-zen: linear-gradient(135deg, hsl(263 70% 50%), hsl(192 91% 48%));
+    --gradient-pulse: linear-gradient(90deg, hsl(263 70% 40%), hsl(192 91% 38%), hsl(263 70% 40%));
+    --gradient-card: linear-gradient(180deg, hsl(240 10% 9%), hsl(240 10% 7%));
+    
+    --shadow-zen: 0 10px 40px -10px hsl(263 70% 50% / 0.3);
+    --shadow-pulse: 0 0 60px hsl(192 91% 48% / 0.2);
+    --shadow-glow: 0 0 40px hsl(263 70% 50% / 0.15);
+
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background-image: radial-gradient(ellipse at top, hsl(263 70% 50% / 0.05) 0%, transparent 50%),
+                      radial-gradient(ellipse at bottom, hsl(192 91% 48% / 0.03) 0%, transparent 50%);
+  }
+}
+
+@layer utilities {
+  .gradient-zen {
+    background: var(--gradient-zen);
+  }
+
+  .gradient-pulse {
+    background: var(--gradient-pulse);
+    background-size: 200% 100%;
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .shadow-zen {
+    box-shadow: var(--shadow-zen);
+  }
+
+  .shadow-pulse {
+    box-shadow: var(--shadow-pulse);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  .animate-gradient {
+    animation: gradient-shift 3s ease infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(263 70% 50% / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px hsl(263 70% 50% / 0.5), 0 0 60px hsl(192 91% 48% / 0.3);
+    }
+  }
+
+  @keyframes gradient-shift {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+}
